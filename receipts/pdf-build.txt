@@ -1,0 +1,3 @@
+Tectonic 0.17, cached TeX resources. Two clean byte-identical PDFs.
+3 pages. No overfull boxes or unresolved references.
+PDF SHA-256: c0ebff76fa7283052c190965fb643ac9ebb6ff292d0a542e722797a09ec755f1

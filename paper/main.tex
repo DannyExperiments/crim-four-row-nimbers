@@ -1,0 +1,101 @@
+\documentclass[11pt]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hmargin=1in,top=.85in,bottom=.85in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\raggedbottom
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\mex}{\operatorname{mex}}
+\title[Four-row CRIM nimbers]{Exact normal-play CRIM nimbers for partitions with at most four rows}
+\date{29 November 2026}
+\begin{document}
+\begin{abstract}
+In Column-Row Impartial Merge a player removes one entire row or column of a partition diagram. We give the exact Sprague--Grundy value of every normal-play position with at most four rows and arbitrary width. A table indexed by four adjacent row-length differences uses six states per difference. Beyond five columns of one height, deleting two columns of that height preserves the value. A second, finer parity reduction transfers all legal-move signatures to 4,096 finite mex equations. Direct computation checks them all. The new result extends previously computed finite values to unbounded row lengths.
+\end{abstract}
+\maketitle
+
+\section{Game and result}
+Let $\lambda=(\lambda_1,\ldots,\lambda_k)$ be a partition, drawn with its longest row on top. In normal-play CRIM a move deletes one positive row or one column, closing the gap \cite{bgk}. The empty partition has value zero. The value of any other position is the least nonnegative integer missing from its set of follower values, denoted $\mex$. Losing positions have value zero, but this outcome distinction does not tell positive values apart. Ba\v{s}i\'c, Gottlieb and Krnc ask for exact values for partitions with few parts \cite[\S5, Question~2]{bgk}; the question specifies no fixed upper bound on what counts as few.
+\begin{theorem}
+For every partition having at most four rows, append zeros up to $\lambda_5=0$ and set $g_i=\lambda_i-\lambda_{i+1}$ for $1\le i\le4$. Let
+\[
+ t(n)=\begin{cases}n&n<4,\\4+(n\bmod2)&n\ge4.\end{cases}
+\]
+Set $(a,b,c,d)=(t(g_1),t(g_2),t(g_3),t(g_4))$. The normal-play value is the digit in zero-based row $6a+b$ and zero-based column $6c+d$ of Table~\ref{tab}. In particular, when at least six columns of one height are present, removing two of them preserves the value. Transposition gives the same conclusion for positions of width at most four, with rows and columns exchanged.
+\end{theorem}
+The pair removal is a value identity. A legal move removes only one row or one column. The result covers arbitrary row lengths at the stated height.
+
+\section{Why use differences?}
+There are $g_i$ columns of height $i$. Deleting a column of height $i$ is legal precisely when $g_i>0$. It reduces $g_i$ by one and leaves the other gaps alone. Row $i$ is deletable exactly when $\sum_{j=i}^4g_j>0$. Deleting the top row drops $g_1$, shifts the other gaps to the left, and appends a zero. For $i>1$, deleting row $i$ replaces the adjacent pair $g_{i-1},g_i$ by their sum at index $i-1$, shifts later gaps one place to the left, and appends zero. These formulas follow by taking adjacent differences after the deleted row is removed. Equivalent deletions can produce the same follower, which affects no mex. Mehat used these coordinates and moves to determine the losing predicate through six parts \cite{mehat}.
+
+\begin{center}
+\setlength{\unitlength}{4.4mm}
+\begin{picture}(18,5)
+\multiput(0,3)(1,0){6}{\framebox(1,1){}}
+\multiput(0,2)(1,0){5}{\framebox(1,1){}}
+\multiput(0,1)(1,0){5}{\framebox(1,1){}}
+\multiput(0,0)(1,0){2}{\framebox(1,1){}}
+\put(7,3.1){\makebox(0,0)[l]{Rows $6,5,5,2$}}
+\put(7,1.8){\makebox(0,0)[l]{Gaps $1,0,3,2$}}
+\put(7,.5){\makebox(0,0)[l]{Table row $6$, column $20$: value $5$}}
+\end{picture}
+\end{center}
+
+\section{Lifting the finite mex check}
+Write $H(g)$ for the digit predicted by the table. To compare the proposed follower values without assuming that $H$ is correct, use the auxiliary representative
+\[
+ u(n)=\begin{cases}n&n<6,\\6+(n\bmod2)&n\ge6.\end{cases}
+\]
+Its larger threshold controls a decrement at the boundary.
+\begin{lemma}
+For natural $m,n$, $u(n)\le7$, $u(n)>0$ exactly when $n>0$, and
+\[
+ t(u(n))=t(n),\qquad t(u(m)+u(n))=t(m+n).
+\]
+For positive $n$ we also have $t(u(n)-1)=t(n-1)$.
+\end{lemma}
+\begin{proof}
+Below six the affected coordinate is identical. At or above six it stays at least six and keeps its parity. Its predecessor is therefore at least five with the same parity as the old predecessor. For the merge, if either input is at least six, both sums are at least six and have equal parity; otherwise the sums coincide.
+\end{proof}
+Apply $u$ independently to the four coordinates. Positivity preserves the availability of each column height and of each row index. The unchanged-digit, predecessor and merge identities imply that corresponding legal moves on $g$ and $u(g)$ produce identical proposed digits. Conversely, each move index legal at $u(g)$ is legal at $g$. Hence $H(g)=H(u(g))$, and the sets of proposed follower values agree.
+
+The finite verification loops over every $s\in\{0,\ldots,7\}^4$, reconstructing positive row lengths by suffix sums. It deletes each physical row in turn. To delete column $j$, it subtracts one from each row of length at least $j$, discards zero rows, and retains the resulting partition. For each resulting board it reads its digit by the table rule. For all 4,096 signatures, including the empty board, the first missing value is $H(s)$. As an independent check we delete columns by transposing, deleting a row, and transposing back. Direct dynamic programming under the physical moves, in increasing order of area, agrees also on every partition fitting a $4\times28$ rectangle (35,960 positions).
+
+The transfer to $u(g)$ now gives the full mex identity for $H$ at any width. Every genuine follower has smaller area, so well-founded induction gives the actual nimber. Equal folded digits before and after removing two columns at multiplicity at least six establish the value identity. The cutoff matters: the positions $(7,6,5,5)$ and $(5,4,3,3)$ have values 3 and 1. Their respective gaps are $(1,1,0,5)$ and $(1,1,0,3)$, so parity merging at that boundary loses information.
+
+\section{Scope and prior computations}
+The maximal reduced partition is $(20,15,10,5)$, with area 50 and width plus height 24. Every one of the 1,296 tabulated boards therefore falls inside the finite computations reported by Zeng (area at most 50) and Sharma (perimeter at most 30) \cite{zeng,sharma}. The theorem is the uniform lifting to arbitrary width. Mehat's earlier quotient classifies outcomes via parity, finite move checks and suitable boundary representatives. His Example~21 gives two positions in one quotient class whose positive values differ. The finer quotient here checks every positive value as well as zero.
+
+The result also recovers the winning/losing distinction on the four-row family. An exact arbitrary-width theorem for five or more rows exceeding four columns is outside its scope. This manuscript concerns normal play. The accompanying Lean development verifies ten auxiliary scalar identities and bounds. The finite mex check and the diagram-to-gap correspondence are separately verified. AI-assisted research under human direction. Internally reviewed, not peer reviewed.
+
+\clearpage
+\begin{table}[h]
+\caption{Complete lookup. The left block gives rows 0--17; the right block rows 18--35. Within each 36-digit row the columns increase from 0 to 35.}\label{tab}
+\centering\small
+\begin{tabular}{r@{\quad}l@{\qquad}r@{\quad}l}
+\multicolumn{2}{c}{Rows 0--17}&\multicolumn{2}{c}{Rows 18--35}\\[3pt]
+0 & $020101101010230101021010130101021010$ & 18 & $103232321323103232345323203232145323$ \\
+1 & $202010320101042010130101042010130101$ & 19 & $020103103030230103403030130103403030$ \\
+2 & $020101101010230101021010130101021010$ & 20 & $313232234323103232345323203232145323$ \\
+3 & $202010320101042010130101042010130101$ & 21 & $020103103030230103403030130103403030$ \\
+4 & $020101101010230101021010130101021010$ & 22 & $313232234323103232345323203232145323$ \\
+5 & $202010320101042010130101042010130101$ & 23 & $020103103030230103403030130103403030$ \\
+6 & $103232324323103232345323203232145323$ & 24 & $230101012010230101021010130101021010$ \\
+7 & $020103103030230103403030130103403030$ & 25 & $302010230101042010130101042010130101$ \\
+8 & $313232234323103232345323203232145323$ & 26 & $020101101010230101021010130101021010$ \\
+9 & $020103103030230103403030130103403030$ & 27 & $202010320101042010130101042010130101$ \\
+10 & $313232234323103232345323203232145323$ & 28 & $020101101010230101021010130101021010$ \\
+11 & $020103103030230103403030130103403030$ & 29 & $202010320101042010130101042010130101$ \\
+12 & $230101012010230101021010130101021010$ & 30 & $103232321323103232345323203232145323$ \\
+13 & $302010230101042010130101042010130101$ & 31 & $020103103030230103403030130103403030$ \\
+14 & $020101101010230101021010130101021010$ & 32 & $313232234323103232345323203232145323$ \\
+15 & $202010320101042010130101042010130101$ & 33 & $020103103030230103403030130103403030$ \\
+16 & $020101101010230101021010130101021010$ & 34 & $313232234323103232345323203232145323$ \\
+17 & $202010320101042010130101042010130101$ & 35 & $020103103030230103403030130103403030$ \\
+\end{tabular}
+\end{table}
+\raggedright
+\bibliographystyle{amsplain}
+\bibliography{references}
+\end{document}

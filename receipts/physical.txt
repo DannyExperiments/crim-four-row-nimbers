@@ -1,0 +1,8 @@
+All 35960 physical partitions of height at most 4 and width at most 28 agree by unfolded induction.
+4096 representative mex equations checked independently; direct values of all 1,296 table cells match.
+0 rows: 1 reduced boards; attained nimbers [0]
+1 rows: 5 reduced boards; attained nimbers [1, 2]
+2 rows: 30 reduced boards; attained nimbers [0, 2, 3]
+3 rows: 180 reduced boards; attained nimbers [0, 1, 2, 3, 4]
+4 rows: 1080 reduced boards; attained nimbers [0, 1, 2, 3, 4, 5]
+Deleting two columns of height 3 at multiplicity 5 can change the value: (6, 5, 5) -> (4, 3, 3); nimbers 1 and 3.

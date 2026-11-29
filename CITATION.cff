@@ -1,0 +1,16 @@
+cff-version: 1.2.0
+message: "Please use this citation metadata for the manuscript."
+title: "Exact normal-play CRIM nimbers for partitions with at most four rows"
+authors:
+  - name: "DannyExperiments"
+version: "1.0.0"
+repository-code: "https://github.com/DannyExperiments/crim-four-row-nimbers"
+keywords:
+  - impartial combinatorial games
+  - integer partitions
+  - Sprague-Grundy values
+  - CRIM
+  - parity reduction
+  - Nim
+doi: "10.5281/zenodo.24641853"
+date-released: 2026-11-29

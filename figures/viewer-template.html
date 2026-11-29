@@ -1,0 +1,14 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>CRIM column deletion and nimbers</title>
+<style>body{margin:2rem auto;max-width:58rem;padding:0 1rem;background:#fbf8ee;color:#213f46;font:18px/1.5 system-ui}h1{font-size:clamp(1.6rem,4vw,2.5rem);margin-bottom:0}p{margin:.5rem 0}svg{display:block;width:100%;height:38vh;background:#eff0e5;border-radius:10px}button{font:inherit;color:#145b53;padding:.38em .8em;border:1px solid #adbdaf;border-radius:6px;background:#f6f6ed}button:disabled{color:#829287}label{margin-right:.8rem}input{width:min(17rem,70%)}section{margin:1rem 0}</style>
+<h1>Deleting columns and reading the nimber</h1><p>Each square is one cell. Amber marks the columns selected in the current step.</p><svg id="board" viewBox="0 0 600 300" role="img" aria-label="Young diagram in a rotating three-dimensional projection"></svg><section><label for="angle">Rotation</label><input id="angle" type="range" min="3" max="71" value="22"></section><section><button id="prev">Previous step</button> <button id="next">Next step</button></section><section id="read" aria-live="polite"></section>
+<script>
+const data=/*DATA*/null,ns='http://www.w3.org/2000/svg';let stage=0;
+function polygon(pts,col){const el=document.createElementNS(ns,'polygon');el.setAttribute('points',pts.map(p=>p.join(',')).join(' '));el.setAttribute('fill',col);board.append(el)}
+function render(){const s=data[stage],theta=+angle.value*Math.PI/180,co=Math.cos(theta),si=Math.sin(theta),n=s.rows[0],m=s.rows.length,k=48;
+const proj=(x,y,z)=>[300+k*((x-n/2)*co-(y-m/2)*si),155+k*.52*((x-n/2)*si+(y-m/2)*co)-z];let cells=[];
+for(let i=0;i<m;i++)for(let j=0;j<s.rows[i];j++)cells.push([i,j]);cells.sort(([i,j],[a,b])=>(j-b)*si+(i-a)*co);
+board.replaceChildren();for(let [i,j] of cells){const p=[[j+.034,i+.034],[j+.966,i+.034],[j+.966,i+.966],[j+.034,i+.966]],up=p.map(([x,y])=>proj(x,y,8)),lo=p.map(([x,y])=>proj(x,y,0));let [col,l,r]=s.mark.includes(j+1)?['#dca754','#ac762c','#bb893d']:['#5b9a8c','#31665f','#418071'];polygon([up[1],up[2],lo[2],lo[1]],l);polygon([up[2],up[3],lo[3],lo[2]],r);polygon(up,col)}
+read.replaceChildren();let header=document.createElement('strong');header.textContent=s.title;read.append(header);
+for(let t of ['Rows ('+s.rows.join(', ')+'). Nimber '+s.nimber+'.',s.description.join(' '),'Counts by height: '+s.gap.join(', ')+'. Folded zero-based lookup: row '+s.lookup[0]+', column '+s.lookup[1]+'.']){let el=document.createElement('p');el.textContent=t;read.append(el)}prev.disabled=stage===0;next.disabled=stage===data.length-1}
+prev.onclick=()=>{stage--;render()};next.onclick=()=>{stage++;render()};angle.oninput=render;render();
+</script></html>

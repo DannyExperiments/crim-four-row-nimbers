@@ -1,0 +1,5 @@
+# Provenance and earlier work
+
+Bašić, Gottlieb and Krnc posed the few-part exact-value question and gave formulas for special classes. Mehat used gaps, parity reduction and finite certification to characterize losing positions up to six parts. Zeng and Sharma offer all-height outcome tests and bounded exact calculations. The largest reduced board used here has 50 cells, four rows and width 20. Zeng's area-50 and Sharma's perimeter-30 finite ranges therefore cover every one of the printed table values. The new theorem extends the values to all widths under a four-row height limit. [Original problem](https://arxiv.org/abs/2606.16828) · [Mehat’s paper](https://doi.org/10.5281/zenodo.22070744) · [Exact source comparisons and links](audits/PRIORITY.md)
+
+The repository includes a separately checked digit file, two independent finite checking implementations, a printable table and the analytic justification for the lift. Prior third-party papers and comparison engine source code are cited. Historical priority is unestablished.
